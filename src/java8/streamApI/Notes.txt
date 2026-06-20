@@ -1,0 +1,82 @@
+
+ Topic : chars() Method in Java String Class
+ ===================================
+       String inputData = "Hello, World!";
+        inputData.chars();
+
+        // chars() is a method of the Java String class that returns a stream of the string’s
+        // characters—but not as char. It actually returns an IntStream.
+
+        //  "Hello" - > chars() gives something like:
+        // IntStream of [72, 101, 108, 108, 111]
+
+        // (these are Unicode values for each character)
+
+        // Streams in Java don’t work directly with char, so chars() is the bridge that
+        // lets you use stream operations (map, filter, collect, etc.) on a string.
+
+        Step-by-step:
+       1.  inputData.chars()
+                → turns the string into an IntStream of character codes
+        2. mapToObj(ch -> (char) ch)
+                → converts each int back into a char (boxed as Character objects)
+
+
+****************************************
+ boxed() converts a primitive stream into an object stream
+       Simple meaning:
+       int → Integer
+      double → Double
+      IntStream → Stream<Integer>
+
+  Unboxing means converting an object → primitive
+       Integer → int
+       Double → double
+       Stream<Integer> → IntStream
+
+        List<Integer> list = Arrays.asList(10, 20, 30);
+        int sum = list.stream()
+                             .mapToInt(Integer::intValue) // unboxing
+                             .sum();
+         System.out.println(sum);
+
+
+  ========================
+
+  why array of integers not having parameter in Max method. list of integers contains present parameter in max method
+  The reason is:
+
+  int[] uses IntStream
+  List<Integer> uses Stream<Integer>
+
+  Both streams have different max() methods.
+
+int[] arr = {10, 20, 30};
+
+  IntStream already knows it contains primitive int values.
+  So Java internally knows how to compare numbers.
+  That is why no Comparator parameter is needed.
+
+  int max = Arrays.stream(arr)
+                  .max()
+                  .getAsInt();
+
+  No parameter needed.
+  Because primitive numbers have natural comparison.
+
+  List<Integer> list = Arrays.asList(10, 20, 30);
+  Now elements are objects (Integer), not primitive int.
+  Java does not automatically know how you want to compare objects.
+  So max() needs a Comparator.
+
+    list.stream()
+        .max(Integer::compareTo)
+
+ | Collection Type  | Stream Type        | max() Syntax               |
+ | ---------------- | ------------------ | -------------------------- |
+ | `int[]`          | `IntStream`        | `.max()`                   |
+ | `long[]`         | `LongStream`       | `.max()`                   |
+ | `double[]`       | `DoubleStream`     | `.max()`                   |
+ | `List<Integer>`  | `Stream<Integer>`  | `.max(Integer::compareTo)` |
+ | `List<String>`   | `Stream<String>`   | `.max(String::compareTo)`  |
+ | `List<Employee>` | `Stream<Employee>` | `.max(Comparator...)`      |
