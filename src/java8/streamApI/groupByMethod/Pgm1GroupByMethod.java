@@ -135,6 +135,7 @@ public class Pgm1GroupByMethod {
                 new Employee(1, "Vinoth", "IT"),
                 new Employee(2, "Kumar", "HR"),
                 new Employee(3, "Ravi", "IT"));
+
         Map<String, Set<Employee>> map5 =
                 list5.stream().collect(Collectors.groupingBy(
                         e -> e.department,
@@ -149,6 +150,7 @@ public class Pgm1GroupByMethod {
                         Collectors.counting()
                 ));
         System.out.println(result5);
+        // {HR=1, IT=2}
 
         //  Example 9 : Sum of all employee salaries
         System.out.println();
@@ -208,6 +210,11 @@ public class Pgm1GroupByMethod {
                 ));
         System.out.println(maxEmp);
 
+        // another way using max method
+        Optional<Employee2> maxEmp2 = list6.stream()
+                .max(Comparator.comparingInt(Employee2::getSalary));
+        System.out.println(maxEmp2);
+
         // Example 12 : Min salary per department
         Map<String, Optional<Employee2>> minSalaryByDept =
                 list6.stream().collect(Collectors.groupingBy(
@@ -221,6 +228,12 @@ public class Pgm1GroupByMethod {
                 list6.stream().collect(Collectors.minBy(
                         Comparator.comparingInt(e -> e.salary)
                 ));
+        System.out.println(minEmp);
+
+        // another way using min method
+        Optional<Employee2> minEmp2 = list6.stream()
+                .min(Comparator.comparingInt(e -> e.salary));
+
         System.out.println(minEmp);
 
         //  Example 13 : Collectors.mapping(Function, Collector)
@@ -520,6 +533,26 @@ class Employee2 {
 
     public void setSalary(int salary) {
         this.salary = salary;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        return super.equals(obj);
+    }
+
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
+
+    @Override
+    public String toString() {
+        return "Employee2{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", dept='" + dept + '\'' +
+                ", salary=" + salary +
+                '}';
     }
 }
 

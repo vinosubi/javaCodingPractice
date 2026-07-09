@@ -6,9 +6,19 @@ import java.util.stream.Collectors;
 //getKey() → department name
 //getValue() → total salary
 //comparingByKey() → sort by department
-//comparingByKey(Comparator) → reverse sort
+//comparingByKey(Comparator.reverseOrder()) → reverse sort
 //comparingByValue() → sort by salary
 //comparingByValue(Comparator) → reverse sort
+
+// Primitive wrapper/String (Comparable)
+//        ↓
+//Comparator.reverseOrder()
+
+//Custom Object
+//        ↓
+//Comparator.comparing(...).reversed()
+
+
 //max() → highest value entry
 //min() → lowest value entry
 
@@ -28,6 +38,12 @@ public class Pgm1MapEntryMethods {
                                 e -> e.getId(),   // key (just example)
                                 e -> e               // value
                         ));
+
+        // 1. Basic version (Key + Value)
+        // Collectors.toMap(keyMapper,valueMapper)
+
+        // 2. With Merge Function
+        // Collectors.toMap(keyMapper, valueMapper, mergeFunction)
 
 
         System.out.println("-----------------------------");
@@ -138,6 +154,8 @@ public class Pgm1MapEntryMethods {
 
         // comparingByValue(Comparator)  Example: Sort by Salary (Descending)
         System.out.println("-----------------------------");
+
+
         System.out.println("Sorting by salary in descending order using comparingByValue(Comparator.reverseOrder())");
 
         empMap.entrySet()

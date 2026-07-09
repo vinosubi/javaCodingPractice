@@ -33,7 +33,7 @@ public class SplitExample1 {
         }
 
         // \\s+ means:
-        //\\s → whitespace
+        // \\s → whitespace
         //+ → one or more spaces
 
 

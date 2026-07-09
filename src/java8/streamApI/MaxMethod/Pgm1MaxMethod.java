@@ -69,6 +69,15 @@ public class Pgm1MaxMethod {
                 .orElseThrow(() -> new NoSuchElementException("No Element Found"));
         System.out.println(maxSalaryUsingMapToInt + " is the maximum salary using mapToInt");
 
+        Optional<Integer> max2 = list3.stream()
+                .map(Employee1::getSalary)
+                .max(Integer::compare);
+        System.out.println(max2 + " is the maximum salary using max method 1");
+
+        Optional<Employee1> max3 =  list3.stream()
+                .max(Comparator.comparingInt(Employee1::getSalary));
+        System.out.println(max3 + " is the maximum salary using max method 2");
+
 
         List<Integer> numbers = Arrays.asList(10, 20, 5, 30);
         Optional<Integer> max1 = numbers.stream()

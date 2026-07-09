@@ -20,6 +20,7 @@ public class InterviewPractice5 {
         System.out.println(mergedList);
         // Output : [A, B, C, D, E]
 
+
         System.out.println("********************************");
         System.out.println();
 
@@ -31,6 +32,7 @@ public class InterviewPractice5 {
                 .mapToObj(c -> (char) c)   // Stream<Character>
                 .map(String::valueOf)      // Stream<String>
                 .collect(Collectors.joining());
+
         System.out.println(sorted);
 
 

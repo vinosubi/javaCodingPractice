@@ -22,5 +22,42 @@ public class ReduceMethodExample1 {
         System.out.println(sum);
 
 
+        List<Integer> list = List.of(10, 20, 30, 40);
+        int sum1 = list.stream()
+                .reduce(0, Integer::sum);
+        System.out.println(sum1);
+
+
+        List<Integer> list2 = List.of(2,3,4);
+        int product2 = list2.stream()
+                .reduce(1, (a,b)->a*b);
+        System.out.println(product2);
+
+
+        List<EmployeeReduce> employees = List.of(
+                new EmployeeReduce("A",50000),
+                new EmployeeReduce("B",60000),
+                new EmployeeReduce("C",70000)
+        );
+
+        int total = employees.stream()
+                .map(EmployeeReduce::getSalary)
+                .reduce(0,Integer::sum);
+        System.out.println(total);
+
+    }
+}
+
+class EmployeeReduce {
+    String name;
+    int salary;
+
+    EmployeeReduce(String name,int salary){
+        this.name=name;
+        this.salary=salary;
+    }
+
+    int getSalary(){
+        return salary;
     }
 }
