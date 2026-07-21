@@ -73,6 +73,15 @@ public class Pgm2SortedMethodForMapCollection {
                         .reversed())
                 .forEach(e -> System.out.println(e.getKey() + " " + e.getValue().name + " " + e.getValue().salary));
 
+
+        map2.entrySet()
+                .stream()
+                .sorted(Map.Entry.comparingByValue(Comparator.comparing(Employee::getSalary).reversed()))
+                .forEach(e->
+                {
+                    System.out.println(e.getKey() + " " + e.getValue());
+                });
+
     }
 }
 

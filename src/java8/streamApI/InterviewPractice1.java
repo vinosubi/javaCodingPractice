@@ -42,6 +42,7 @@ public class InterviewPractice1 {
         System.out.println("Example 3 : Find the first non-repeated character in a string using Streams");
         String inputData3 = "java";
 
+
         inputData3.chars()
                 .mapToObj(ch -> (char) ch)
                 .collect(Collectors.groupingBy(
@@ -73,6 +74,13 @@ public class InterviewPractice1 {
                     System.out.println("Employees with second highest salary: " + entry.getValue());
                 });
 
+        employeeList.stream()
+                        .sorted(Comparator.comparing(EmployeeObj::getSalary).reversed())
+                        .map(e->e.getSalary())
+                        .distinct()
+                        .skip(1)
+                       .findFirst()
+                       .ifPresent(e-> System.out.println("Employees with second highest salary using List:" + e));
 
 
         System.out.println();
@@ -80,6 +88,7 @@ public class InterviewPractice1 {
         // Example 5 : Find duplicate numbers in a list using Streams
         System.out.println("Example 5 : Find duplicate numbers in a list using Streams");
         List<Integer> numbersDuplicate = Arrays.asList(2, 3, 4, 4, 6, 7, 8, 7);
+
         numbersDuplicate.stream().collect(Collectors.groupingBy(n -> n, Collectors.counting()))
                 .entrySet()
                 .stream()

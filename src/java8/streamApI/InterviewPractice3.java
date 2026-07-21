@@ -22,15 +22,19 @@ public class InterviewPractice3 {
 
         // Example 2 : Reverse words in sentence
         System.out.println("Reverse words in sentence");
-        String sentence = "I love Java";
+        String strs = "Hello World Java";
 
-        String[] words = sentence.split(" ");
+        String[] words = strs.split(" ");
 
-        for (int i = words.length - 1; i >= 0; i--) {
-            System.out.print(words[i] + " ");
+        for (String word : words) {
+
+            String rev = "";
+            for (int i = word.length() - 1; i >= 0; i--) {
+                rev += word.charAt(i);
+            }
+            System.out.print(rev);
+            System.out.print(" ");
         }
-
-        System.out.println();
 
         // Output : Java love I
 
@@ -83,11 +87,6 @@ public class InterviewPractice3 {
 
 
 
-        // | Method                     | Functional Interface | Parameters |
-        //| ------------------              | --------------------          | ----------        |
-        //| `Stream.forEach()`    | `Consumer<T>`       |  1                |
-        //| `Map.forEach()`        | `BiConsumer<K,V>` |  2                |
-
         System.out.println();
         // Using Stream API
         System.out.println("Using Stream API to find duplicate characters in a string");
@@ -115,10 +114,11 @@ public class InterviewPractice3 {
 
         String str4 = "programming";
 
+        char[] strData = str4.toCharArray();
+
         Map<Character, Integer> map = new LinkedHashMap<>();
 
         for (char c : str4.toCharArray()) {
-
             map.put(c, map.getOrDefault(c, 0) + 1);
         }
 
@@ -319,6 +319,10 @@ public class InterviewPractice3 {
 
 
         /* End */
+
+
+
+
 
     }
 }

@@ -114,6 +114,7 @@ public class Pgm1GroupByMethod {
         System.out.println("-----------------------------");
         List<String> list3 = Arrays.asList("java", "is", "fun", "code");
 
+
         Map<Integer, List<String>> map3 =
                 list3.stream().collect(Collectors.groupingBy(
                         String::length,

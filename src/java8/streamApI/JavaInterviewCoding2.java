@@ -81,6 +81,26 @@ public class JavaInterviewCoding2 {
 
         System.out.println();
         System.out.println("-------------------------------");
+        System.out.println("swap two strings in Java without using a third variable");
+
+        String a = "Hello";
+        String b = "World";
+
+        System.out.println("Before Swap:");
+        System.out.println("a = " + a);
+        System.out.println("b = " + b);
+
+        a = a + b;
+        b = a.substring(0, a.length() - b.length());
+        a = a.substring(b.length());
+
+        System.out.println("\nAfter Swap:");
+        System.out.println("a = " + a);
+        System.out.println("b = " + b);
+
+
+        System.out.println();
+        System.out.println("-------------------------------");
         // How do you check if two strings are anagrams of each other in java?
         System.out.println("How do you check if two strings are anagrams of each other in java?");
 

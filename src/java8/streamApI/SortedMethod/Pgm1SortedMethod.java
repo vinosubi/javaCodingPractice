@@ -21,6 +21,9 @@ public class Pgm1SortedMethod {
                 .sorted((a, b) -> b - a)
                 .forEach(System.out::println);
 
+        //Primitive streams (IntStream) = only default sorting.
+        //Object streams (Stream<Integer>) = custom sorting is possible.
+
  // boxed() converts a primitive stream into an object stream
 // int → Integer
 //IntStream → Stream<Integer>
@@ -95,5 +98,38 @@ class Employee {
         this.id = id;
         this.name = name;
         this.salary = salary;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int getSalary() {
+        return salary;
+    }
+
+    public void setSalary(int salary) {
+        this.salary = salary;
+    }
+
+    @Override
+    public String toString() {
+        return "Employee{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", salary=" + salary +
+                '}';
     }
 }
